@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TaskFlow - Advanced JavaScript To-Do App with CRUD, filters, localStorage, due dates, and priority labels." />
+  <meta name="keywords" content="To-Do App, JavaScript, Task Manager, CRUD, localStorage, TaskFlow" />
+  <meta name="author" content="Nadipena Chaitanya" />
+  <title>TaskFlow | Advanced To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-badge">TF</div>
+        <div>
+          <h1>TaskFlow</h1>
+          <p>Advanced To-Do List with CRUD, Filters & Local Storage</p>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+        <span class="theme-icon">🌙</span>
+        <span>Theme</span>
+      </button>
+    </header>
+
+    <main class="app-main">
+      <section class="top-grid">
+        <div class="card input-card">
+          <div class="section-heading">
+            <h2>Add a New Task</h2>
+            <p>Capture tasks with priority and due date.</p>
+          </div>
+
+          <form id="taskForm" class="task-form" aria-label="Task creation form">
+            <div class="field-group">
+              <label for="taskInput">Task Title</label>
+              <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter your task..."
+                maxlength="100"
+                required
+              />
+            </div>
+
+            <div class="field-grid">
+              <div class="field-group">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority" required>
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="taskDueDate">Due Date</label>
+                <input type="date" id="taskDueDate" />
+              </div>
+            </div>
+
+            <button type="submit" class="primary-btn">Add Task</button>
+          </form>
+        </div>
+
+        <div class="card summary-card">
+          <div class="section-heading">
+            <h2>Task Overview</h2>
+            <p>Quick summary of your current progress.</p>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-box">
+              <h3 id="totalTasks">0</h3>
+              <p>Total Tasks</p>
+            </div>
+            <div class="summary-box">
+              <h3 id="activeTasks">0</h3>
+              <p>Active</p>
+            </div>
+            <div class="summary-box">
+              <h3 id="completedTasks">0</h3>
+              <p>Completed</p>
+            </div>
+          </div>
+
+          <div class="task-meta">
+            <p id="taskCounter">You have 0 tasks in your list.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card controls-card">
+        <div class="controls-top">
+          <div class="section-heading left-align">
+            <h2>Manage Tasks</h2>
+            <p>Filter, search, update and clear tasks efficiently.</p>
+          </div>
+
+          <div class="actions-row">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="active" type="button">Active</button>
+            <button class="filter-btn" data-filter="completed" type="button">Completed</button>
+          </div>
+        </div>
+
+        <div class="controls-bottom">
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search tasks..."
+              aria-label="Search tasks"
+            />
+          </div>
+
+          <button id="clearCompletedBtn" class="danger-btn" type="button">
+            Clear Completed
+          </button>
+        </div>
+      </section>
+
+      <section class="card task-list-card">
+        <div class="section-heading left-align">
+          <h2>Your Tasks</h2>
+          <p>All tasks are stored automatically in your browser.</p>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">📝</div>
+          <h3>No tasks yet</h3>
+          <p>Add your first task to get started with TaskFlow.</p>
+        </div>
+
+        <ul id="taskList" class="task-list" aria-label="Task list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
